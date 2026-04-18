@@ -1,0 +1,11 @@
+To start BACKEND:
+Open Anaconda prompt
+navigate to project root directory 'C:\My Projects\Expo\proj\AP_Dropout_AI'
+activate the venv 'conda activate dropout_env'
+run 'python -m uvicorn backend.app:app --reload'
+it should be like '(dropout_env) C:\My Projects\Expo\proj\AP_Dropout_AI>python -m uvicorn backend.app:app --reload'
+
+To start FRONTEND:
+npm run dev
+
+That's it!

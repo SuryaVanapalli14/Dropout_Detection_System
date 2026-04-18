@@ -1,0 +1,111 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-start: #edf4ff;
+  --bg-mid: #f8fbff;
+  --bg-end: #f5f7fb;
+  --ink: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% 10%, rgba(56, 189, 248, 0.22), transparent 38%),
+    radial-gradient(circle at 92% 12%, rgba(14, 165, 233, 0.18), transparent 34%),
+    linear-gradient(140deg, var(--bg-start), var(--bg-mid) 45%, var(--bg-end));
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-appear {
+  animation: riseIn 0.5s ease both;
+}
+
+.panel-delay-1 {
+  animation-delay: 0.08s;
+}
+
+.panel-delay-2 {
+  animation-delay: 0.14s;
+}
+
+.surface-card {
+  transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+}
+
+.surface-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.35);
+}
+
+.smooth-press {
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 200ms ease, color 200ms ease;
+}
+
+.smooth-press:hover {
+  transform: translateY(-1px);
+}
+
+.smooth-press:active {
+  transform: translateY(0);
+}
+
+.field-base {
+  transition: border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+}
+
+.field-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 14px;
+  padding-right: 2.25rem;
+}
+
+.row-rise {
+  animation: riseIn 0.4s ease both;
+}
+
+.bar-animate {
+  transition: width 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-appear,
+  .row-rise {
+    animation: none;
+  }
+
+  .surface-card,
+  .smooth-press,
+  .field-base,
+  .bar-animate {
+    transition: none;
+  }
+}
